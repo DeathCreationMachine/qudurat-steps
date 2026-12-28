@@ -1,0 +1,78 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+/* Begin PBXBuildFile section */
+		0000000000000000A1000000 /* QuduratStepsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000B1000000 /* QuduratStepsApp.swift */; };
+		0000000000000000A1000001 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000B1000001 /* Theme.swift */; };
+		0000000000000000A1000002 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000B1000002 /* Models.swift */; };
+		0000000000000000A1000003 /* QuestionBank.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000B1000003 /* QuestionBank.swift */; };
+		0000000000000000A1000004 /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000B1000004 /* Views.swift */; };
+		0000000000000000A1000005 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000B1000005 /* Store.swift */; };
+		0000000000000000A2000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000B2000001 /* Assets.xcassets */; };
+		0000000000000000A2000002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000B2000002 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+/* Begin PBXFileReference section */
+		0000000000000000B1000000 /* QuduratStepsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuduratStepsApp.swift; sourceTree = "<group>"; };
+		0000000000000000B1000001 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		0000000000000000B1000002 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		0000000000000000B1000003 /* QuestionBank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionBank.swift; sourceTree = "<group>"; };
+		0000000000000000B1000004 /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
+		0000000000000000B1000005 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		0000000000000000B2000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0000000000000000B2000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		0000000000000000B2000002 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		0000000000000000B2000004 /* QuduratSteps.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QuduratSteps.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+/* Begin PBXFrameworksBuildPhase section */
+		0000000000000000C1000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+/* Begin PBXGroup section */
+		0000000000000000C2000001 = {isa = PBXGroup; children = (0000000000000000C2000002 /* QuduratSteps */, 0000000000000000C2000003 /* Products */); sourceTree = "<group>"; };
+		0000000000000000C2000002 /* QuduratSteps */ = {isa = PBXGroup; children = (
+				0000000000000000B1000000 /* QuduratStepsApp.swift */,
+				0000000000000000B1000001 /* Theme.swift */,
+				0000000000000000B1000002 /* Models.swift */,
+				0000000000000000B1000003 /* QuestionBank.swift */,
+				0000000000000000B1000004 /* Views.swift */,
+				0000000000000000B1000005 /* Store.swift */,
+				0000000000000000B2000001 /* Assets.xcassets */,
+				0000000000000000B2000003 /* Info.plist */,
+				0000000000000000B2000002 /* PrivacyInfo.xcprivacy */,
+			); path = QuduratSteps; sourceTree = "<group>"; };
+		0000000000000000C2000003 /* Products */ = {isa = PBXGroup; children = (0000000000000000B2000004 /* QuduratSteps.app */); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+/* Begin PBXNativeTarget section */
+		0000000000000000D1000001 /* QuduratSteps */ = {isa = PBXNativeTarget; buildConfigurationList = 0000000000000000E1000002 /* Build configuration list for PBXNativeTarget "QuduratSteps" */; buildPhases = (0000000000000000C1000002 /* Sources */, 0000000000000000C1000001 /* Frameworks */, 0000000000000000C1000003 /* Resources */); buildRules = (); dependencies = (); name = QuduratSteps; productName = QuduratSteps; productReference = 0000000000000000B2000004 /* QuduratSteps.app */; productType = "com.apple.product-type.application"; };
+/* End PBXNativeTarget section */
+/* Begin PBXProject section */
+		0000000000000000D2000001 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1500; LastUpgradeCheck = 1500; TargetAttributes = {0000000000000000D1000001 = {CreatedOnToolsVersion = 15.0; }; }; }; buildConfigurationList = 0000000000000000E1000001 /* Build configuration list for PBXProject "QuduratSteps" */; compatibilityVersion = "Xcode 14.0"; developmentRegion = ar; hasScannedForEncodings = 0; knownRegions = (ar, en, Base); mainGroup = 0000000000000000C2000001; productRefGroup = 0000000000000000C2000003 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (0000000000000000D1000001 /* QuduratSteps */); };
+/* End PBXProject section */
+/* Begin PBXResourcesBuildPhase section */
+		0000000000000000C1000003 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (0000000000000000A2000001 /* Assets.xcassets in Resources */, 0000000000000000A2000002 /* PrivacyInfo.xcprivacy in Resources */); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+/* Begin PBXSourcesBuildPhase section */
+		0000000000000000C1000002 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+				0000000000000000A1000000 /* QuduratStepsApp.swift in Sources */,
+				0000000000000000A1000001 /* Theme.swift in Sources */,
+				0000000000000000A1000002 /* Models.swift in Sources */,
+				0000000000000000A1000003 /* QuestionBank.swift in Sources */,
+				0000000000000000A1000004 /* Views.swift in Sources */,
+				0000000000000000A1000005 /* Store.swift in Sources */,
+			); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+/* Begin XCBuildConfiguration section */
+		0000000000000000F1000001 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; COPY_PHASE_STRIP = NO; ENABLE_STRICT_OBJC_MSGSEND = YES; ENABLE_USER_SCRIPT_SANDBOXING = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; GCC_OPTIMIZATION_LEVEL = 0; ONLY_ACTIVE_ARCH = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+		0000000000000000F1000002 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; COPY_PHASE_STRIP = NO; ENABLE_STRICT_OBJC_MSGSEND = YES; ENABLE_USER_SCRIPT_SANDBOXING = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; ENABLE_NS_ASSERTIONS = NO; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O"; VALIDATE_PRODUCT = YES; }; name = Release; };
+		0000000000000000F1000003 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = QuduratSteps/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.abdulrahman.quduratsteps; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Debug; };
+		0000000000000000F1000004 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = QuduratSteps/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.abdulrahman.quduratsteps; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Release; };
+/* End XCBuildConfiguration section */
+/* Begin XCConfigurationList section */
+		0000000000000000E1000001 /* Build configuration list for PBXProject "QuduratSteps" */ = {isa = XCConfigurationList; buildConfigurations = (0000000000000000F1000001 /* Debug */, 0000000000000000F1000002 /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		0000000000000000E1000002 /* Build configuration list for PBXNativeTarget "QuduratSteps" */ = {isa = XCConfigurationList; buildConfigurations = (0000000000000000F1000003 /* Debug */, 0000000000000000F1000004 /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = 0000000000000000D2000001 /* Project object */;
+}

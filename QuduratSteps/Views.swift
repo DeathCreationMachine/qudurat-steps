@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 // MARK: - Question runner (practice / diagnostic / mistakes / friend)
 struct QuestionRunner: View {
@@ -657,11 +658,14 @@ struct MockRunner: View {
 struct ShareCardButton: View {
     @EnvironmentObject var state: AppState
     let score: Int
-    var body: some View {
+    private var shareImage: UIImage? {
         let card = ShareCard(score: score, target: state.profile.targetScore, days: state.profile.examDays, ar: state.ar)
         let renderer = ImageRenderer(content: card.frame(width: 340, height: 420))
         renderer.scale = 3
-        if let image = renderer.uiImage {
+        return renderer.uiImage
+    }
+    var body: some View {
+        if let image = shareImage {
             ShareLink(item: Image(uiImage: image),
                       preview: SharePreview(state.t("نتيجتي", "My result"), image: Image(uiImage: image))) {
                 Label(state.t("شارك بطاقة نتيجتك", "Share result card"), systemImage: "square.and.arrow.up")

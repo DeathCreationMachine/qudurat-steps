@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-cd "$(dirname "$0")"
+if [ -f app-src/qudurat-premium-changed.zip ]; then cd app-src; else cd "$(dirname "$0")"; fi
 apply_pkg() { echo "== $1"; unzip -l "$1" | head -60; rm -rf /tmp/pkg; mkdir -p /tmp/pkg; unzip -o -q "$1" -d /tmp/pkg; if [ -d /tmp/pkg/qudurat-steps ]; then cp -R /tmp/pkg/qudurat-steps/. .; else cp -R /tmp/pkg/. .; fi; }
 for z in qudurat-premium-changed.zip qudurat-school-icon-prices-changed.zip qudurat-premium-mascot-all-poses-changed.zip qudurat-milky-warm-icon-changed.zip; do apply_pkg "$z"; done
 base64 --decode -i icon-1024.png.b64 -o QuduratSteps/Assets.xcassets/AppIcon.appiconset/icon-1024.png || true

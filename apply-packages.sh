@@ -11,4 +11,5 @@ rm -rf qudurat-steps
 base64 -i QuduratSteps/Assets.xcassets/AppIcon.appiconset/icon-1024.png -o icon-1024.png.b64 || true
 base64 -i QuduratSteps/Assets.xcassets/OwlMascot.imageset/OwlMascot.png -o owl.png.b64 || true
 base64 -i QuduratSteps/Assets.xcassets/HeroStudents.imageset/HeroStudents.png -o hero.png.b64 || true
-git status --porcelain | head -120 || true
+grep -n 'ASSETCATALOG_COMPILER_APPICON_NAME\|Assets.xcassets' QuduratSteps.xcodeproj/project.pbxproj || true; perl -0777 -pi -e 's/ASSETCATALOG_COMPILER_APPICON_NAME = [^;]*;/ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;/g; if (!/ASSETCATALOG_COMPILER_APPICON_NAME/) { s/(PRODUCT_BUNDLE_IDENTIFIER = [^;]+;)/$1
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;/g }' QuduratSteps.xcodeproj/project.pbxproj; grep -n ASSETCATALOG_COMPILER_APPICON_NAME QuduratSteps.xcodeproj/project.pbxproj || true; git status --porcelain | head -120 || true

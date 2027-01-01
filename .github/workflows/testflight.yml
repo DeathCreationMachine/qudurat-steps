@@ -53,44 +53,52 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild build -project $PROJECT -scheme $SCHEME -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO 2>&1 | tee $RUNNER_TEMP/sim.log | grep -E "error:|BUILD" | head -100
-      - name: Install certificate and provisioning profile
+      - name: Install certificate (profile via automatic signing bootstrap)
         if: inputs.mode == 'upload'
         env:
           DIST_P12_B64: ${{ secrets.DIST_P12_B64 }}
           DIST_P12_PASSWORD: ${{ secrets.DIST_P12_PASSWORD }}
           PROFILES_TGZ_B64: ${{ secrets.PROFILES_TGZ_B64 }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
         run: |
           CERT_PATH=$RUNNER_TEMP/cert.p12
           KEYCHAIN_PATH=$RUNNER_TEMP/app-signing.keychain-db
           KEYCHAIN_PASSWORD=$(openssl rand -hex 16)
           echo "KEYCHAIN_PASSWORD=$KEYCHAIN_PASSWORD" >> $GITHUB_ENV
           echo -n "$DIST_P12_B64" | base64 --decode -o $CERT_PATH
-          mkdir -p $RUNNER_TEMP/profiles
-          echo -n "$PROFILES_TGZ_B64" | base64 --decode | tar -xz -C $RUNNER_TEMP/profiles
-          PROFILE_PATH=$(find $RUNNER_TEMP/profiles -name "$BUNDLE_ID.mobileprovision" | head -1)
-          test -n "$PROFILE_PATH" || { echo "Profile for $BUNDLE_ID not found"; find $RUNNER_TEMP/profiles -type f; exit 1; }
           security create-keychain -p "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
           security set-keychain-settings -lut 21600 $KEYCHAIN_PATH
           security unlock-keychain -p "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
           security import $CERT_PATH -P "$DIST_P12_PASSWORD" -A -t cert -f pkcs12 -k $KEYCHAIN_PATH
-          security list-keychain -d user -s $KEYCHAIN_PATH
-          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
-          UUID=$(security cms -D -i $PROFILE_PATH | plutil -extract UUID raw -)
-          cp $PROFILE_PATH ~/Library/MobileDevice/Provisioning\ Profiles/$UUID.mobileprovision
-          echo "PROFILE_UUID=$UUID" >> $GITHUB_ENV
+          security list-keychain -d user -s $KEYCHAIN_PATH login.keychain-db
+          security find-identity -v -p codesigning $KEYCHAIN_PATH || true
+          mkdir -p $RUNNER_TEMP/profiles ~/Library/MobileDevice/Provisioning\ Profiles ~/private_keys
+          echo -n "$PROFILES_TGZ_B64" | base64 --decode | tar -xz -C $RUNNER_TEMP/profiles || true
+          find $RUNNER_TEMP/profiles -type f | head -20 || true
+          PROFILE_PATH=$(find $RUNNER_TEMP/profiles -name "$BUNDLE_ID.mobileprovision" | head -1)
+          if [ -n "$PROFILE_PATH" ]; then UUID=$(security cms -D -i $PROFILE_PATH | plutil -extract UUID raw -); cp $PROFILE_PATH ~/Library/MobileDevice/Provisioning\ Profiles/$UUID.mobileprovision; echo "PROFILE_UUID=$UUID" >> $GITHUB_ENV; echo "Using stored profile $UUID"; else echo "No stored profile for $BUNDLE_ID - automatic signing will create one"; fi
+          if echo -n "$ASC_KEY_P8" | base64 --decode -o ~/private_keys/AuthKey_$ASC_KEY_ID.p8 2>/dev/null && grep -q "BEGIN" ~/private_keys/AuthKey_$ASC_KEY_ID.p8; then echo "ASC key decoded from base64"; else printf '%s' "$ASC_KEY_P8" > ~/private_keys/AuthKey_$ASC_KEY_ID.p8; fi
       - name: Set build number
         if: inputs.mode == 'upload'
         run: |
           NEXT=$((100 + GITHUB_RUN_NUMBER))
           sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*/CURRENT_PROJECT_VERSION = $NEXT/" $PROJECT/project.pbxproj
           echo "Build number: $NEXT"
-      - name: Archive
+      - name: Archive (automatic signing)
         if: inputs.mode == 'upload'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
-          sed -i '' "s/CODE_SIGN_STYLE = Automatic;/CODE_SIGN_STYLE = Manual; DEVELOPMENT_TEAM = $TEAM_ID; CODE_SIGN_IDENTITY = \"Apple Distribution\"; PROVISIONING_PROFILE_SPECIFIER = $PROFILE_UUID;/" $PROJECT/project.pbxproj
-          xcodebuild archive -project $PROJECT -scheme $SCHEME -configuration Release -destination 'generic/platform=iOS' -archivePath $RUNNER_TEMP/$SCHEME.xcarchive
+          sed -i '' "s/DEVELOPMENT_TEAM = [A-Z0-9]*/DEVELOPMENT_TEAM = $TEAM_ID/" $PROJECT/project.pbxproj || true
+          grep -m2 DEVELOPMENT_TEAM $PROJECT/project.pbxproj || true
+          xcodebuild archive -project $PROJECT -scheme $SCHEME -configuration Release -destination 'generic/platform=iOS' -archivePath $RUNNER_TEMP/$SCHEME.xcarchive -allowProvisioningUpdates -authenticationKeyPath ~/private_keys/AuthKey_$ASC_KEY_ID.p8 -authenticationKeyID $ASC_KEY_ID -authenticationKeyIssuerID $ASC_ISSUER_ID DEVELOPMENT_TEAM=$TEAM_ID CODE_SIGN_STYLE=Automatic
       - name: Export IPA
         if: inputs.mode == 'upload'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
           cat > $RUNNER_TEMP/ExportOptions.plist <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
@@ -98,23 +106,18 @@ jobs:
           <plist version="1.0"><dict>
           <key>method</key><string>app-store-connect</string>
           <key>teamID</key><string>$TEAM_ID</string>
-          <key>signingStyle</key><string>manual</string>
-          <key>provisioningProfiles</key><dict>
-          <key>$BUNDLE_ID</key><string>$PROFILE_UUID</string>
-          </dict>
+          <key>signingStyle</key><string>automatic</string>
           <key>uploadSymbols</key><true/>
           </dict></plist>
           PLIST
-          xcodebuild -exportArchive -archivePath $RUNNER_TEMP/$SCHEME.xcarchive -exportOptionsPlist $RUNNER_TEMP/ExportOptions.plist -exportPath $RUNNER_TEMP/export
+          xcodebuild -exportArchive -archivePath $RUNNER_TEMP/$SCHEME.xcarchive -exportOptionsPlist $RUNNER_TEMP/ExportOptions.plist -exportPath $RUNNER_TEMP/export -allowProvisioningUpdates -authenticationKeyPath ~/private_keys/AuthKey_$ASC_KEY_ID.p8 -authenticationKeyID $ASC_KEY_ID -authenticationKeyIssuerID $ASC_ISSUER_ID
+          ls -l $RUNNER_TEMP/export
       - name: Upload to TestFlight
         if: inputs.mode == 'upload'
         env:
-          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
-          mkdir -p ~/private_keys
-          if echo -n "$ASC_KEY_P8" | base64 --decode -o ~/private_keys/AuthKey_$ASC_KEY_ID.p8 2>/dev/null && grep -q "BEGIN" ~/private_keys/AuthKey_$ASC_KEY_ID.p8; then echo "ASC key decoded from base64"; else printf '%s' "$ASC_KEY_P8" > ~/private_keys/AuthKey_$ASC_KEY_ID.p8; fi
           IPA=$(ls $RUNNER_TEMP/export/*.ipa | head -1)
           xcrun altool --upload-app --type ios --file "$IPA" --apiKey $ASC_KEY_ID --apiIssuer $ASC_ISSUER_ID 2>&1 | tee $RUNNER_TEMP/altool.log
           grep -q "UPLOAD SUCCEEDED" $RUNNER_TEMP/altool.log || { echo "::error::altool did not report UPLOAD SUCCEEDED - treating upload as failed"; exit 1; }
